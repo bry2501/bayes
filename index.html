@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bayes Drafter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <span class="brand"><b>Bayes</b> Drafter</span>
+    <span class="sep"></span>
+    <button class="btn probpick" id="probBtn" aria-haspopup="true">Problem</button>
+    <button class="btn ghost" id="undoBtn" title="Undo">↶ Undo</button>
+    <button class="btn ghost" id="redoBtn" title="Redo">↷ Redo</button>
+    <span class="spacer"></span>
+    <button class="btn" id="helpBtn" aria-haspopup="true">How to</button>
+    <span class="status" id="status"></span>
+  </header>
+  <main class="work" id="work">
+    <div class="col" id="colL">
+      <section class="card" data-card="table" aria-label="Hypotheses and evidence">
+        <div class="exnote" id="exNote" hidden>Textbook example: try anything, it won’t be saved. <button class="linkbtn" id="exSave">Save a copy to my problems</button></div>
+        <div class="chead"><span class="cgrip" title="Drag to move this card">⋮⋮</span><input class="ptitle" id="pName" aria-label="Problem name" spellcheck="false"></div>
+        <p class="caption" id="pCaption"></p>
+        <div class="sub3">Hypotheses and priors</div>
+        <div class="hrows" id="hrows"></div>
+        <div class="addrow"><button class="btn small" id="addHyp">+ Hypothesis</button></div>
+        <div class="inrow poprow">
+          <span class="lbl">Picture it as</span>
+          <input class="cin math boxed" id="popN" inputmode="numeric" autocomplete="off" aria-label="How many cases to picture">
+          <input class="cin boxed unit" id="popU" aria-label="What the cases are called" spellcheck="false">
+        </div>
+        <p class="hint">Prior: how likely each hypothesis is before any evidence. The hypotheses should be exclusive (only one can be true) and cover every possibility.</p>
+      </section>
+      <section class="card" data-card="evidence" aria-label="Evidence">
+        <div class="chead"><span class="cgrip" title="Drag to move this card">⋮⋮</span><h2>Evidence</h2></div>
+        <div id="evs"></div>
+        <div class="addrow"><button class="btn small" id="addEv">+ Evidence</button></div>
+        <p class="hint">Name the thing you checked, name its two possible outcomes, and pick the one you saw. Then, for each hypothesis, say how often the first outcome would turn up if that hypothesis were true.</p>
+      </section>
+      <section class="card" data-card="answer" aria-label="Answer">
+        <div class="chead"><span class="cgrip" title="Drag to move this card">⋮⋮</span><h2>Answer</h2></div>
+        <div id="ans"></div>
+      </section>
+      <div class="coldrop" hidden>Drag a card here</div>
+    </div>
+    <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize columns"></div>
+    <div class="col" id="colR">
+      <section class="card treecard" data-card="tree" aria-label="Probability tree">
+        <div class="chead"><span class="cgrip" title="Drag to move this card">⋮⋮</span><h2>Probability tree</h2></div>
+        <div class="cctl">
+          <span class="seg" id="tView"><button data-v="forward">Hypothesis first</button><button data-v="flipped">Flipped: evidence first</button></span>
+          <span class="seg" id="tMode"><button data-v="prob">Probabilities</button><button data-v="freq">Counts</button></span>
+          <label class="toggle small"><input type="checkbox" id="tOnly"> Only what was observed</label>
+        </div>
+        <div id="tree"></div>
+      </section>
+      <section class="card piccard" data-card="picture" aria-label="Picture">
+        <div class="chead"><span class="cgrip" title="Drag to move this card">⋮⋮</span><h2>Picture</h2></div>
+        <div class="cctl">
+          <span class="seg" id="picMode"><button data-v="icons">Icon array</button><button data-v="area">Area square</button></span>
+          <label class="toggle small" id="picOnlyWrap"><input type="checkbox" id="picOnly"> Only those with the evidence</label>
+        </div>
+        <div id="pic"></div>
+      </section>
+      <section class="card venncard" data-card="venn" aria-label="Overlapping circles">
+        <div class="chead"><span class="cgrip" title="Drag to move this card">⋮⋮</span><h2>Overlapping circles</h2></div>
+        <div class="cctl">
+          <span class="seg" id="vDiv"><button data-v="post" id="vDivPost">P(H | E)</button><button data-v="lik" id="vDivLik">P(E | H)</button></span>
+          <span class="seg" id="vMode"><button data-v="prob">Probabilities</button><button data-v="freq">Counts</button></span>
+        </div>
+        <div id="venn"></div>
+      </section>
+      <div class="coldrop" hidden>Drag a card here</div>
+    </div>
+  </main>
+</div>
+<div id="menuHost"></div>
+<script src="js/bayes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
